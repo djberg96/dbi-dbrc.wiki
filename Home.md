@@ -4,6 +4,8 @@ This gem was originally a supplement to the old DBI library, allowing you to avo
 
 Under the hood it relies on the presence of a `.dbrc` file.
 
+If you want to use it as a general password storage mechanism, then simply think of the "database" field as a symbolic name for that entry.
+
 ## Requirements
 
 * gpgme
