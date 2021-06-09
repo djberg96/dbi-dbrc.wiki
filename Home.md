@@ -6,6 +6,8 @@ Under the hood it relies on the presence of a `.dbrc` file.
 
 ## Requirements
 
+* gpgme
+
 MS Windows users have these additional requirements:
 
 * sys-admin
@@ -17,7 +19,7 @@ MS Windows users have these additional requirements:
    gem install dbi-dbrc
 
 ## Synopsis
-```
+```ruby
   require 'dbi/dbrc'
   include DBI
 
@@ -40,18 +42,18 @@ MS Windows users have these additional requirements:
 
 This gem relies on a file in your home directory called ".dbrc", and it is meant to be analogous to the ".netrc" file used by programs such as telnet. The .dbrc file has several conditions that must be met or it will fail:
 
-   * Permissions must be set to 600 (Unix only).
-   * Must be hidden (MS Windows only).
-   * Must be owned by the current user.
-   * Must have database, user and password. Other fields are optional.
-   * Must be in the following space-separated format (in the 'plain' version):
+* Permissions must be set to 600 (Unix only).
+* Must be hidden (MS Windows only).
+* Must be owned by the current user.
+* Must have database, user and password. Other fields are optional.
+* Must be in the following space-separated format (in the 'plain' version):
 
 ### Sample Format
 
 ```
-   database user password driver timeout maximum_reconnects interval
+database user password driver timeout maximum_reconnects interval
 
-   mydb     dan  mypass   oracle 10      2                  30
+mydb     dan  mypass   oracle 10      2                  30
 ```
 
 You may include comments in the .dbrc file by starting the line with a "#" symbol.
@@ -60,7 +62,7 @@ A failure in any of the rules mentioned above will result in a `DBRC::Error` bei
 
 The format for XML (using the example above) is as follows:
 
-```
+```xml
    <dbrc>
      <database name="mydb">
        <user>dan</user>
@@ -75,7 +77,7 @@ The format for XML (using the example above) is as follows:
 
 The format for YAML is as follows:
 
-```
+```yaml
    - mydb:
       user: dan
       password: mypass
