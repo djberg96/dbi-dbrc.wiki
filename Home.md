@@ -1,6 +1,6 @@
 # Overview
 
-This gem was originally a supplement to the old DBI library, allowing you to avoid hard-coding passwords in your programs that make database connections. These days it can still be used as a general password storage mechanism for other types of connections, e.g. ssh, ftp, etc.
+This gem was originally a supplement to the old DBI library, allowing you to avoid hard-coding passwords in your programs that make database connections. These days it can still be used as a general password storage mechanism for other types of connections, e.g. ssh, ftp, etc. It can even handle GPG encrypted files, which I would generally recommend.
 
 Under the hood it relies on the presence of a `.dbrc` file.
 
@@ -27,7 +27,14 @@ MS Windows users have these additional requirements:
 
   # or
 
+  # .dbrc file in home directory
   dbrc = DBRC.new('mydb', 'someUser')
+
+  # .dbrc file in some other directory
+  dbrc = DBRC.new('mydb', 'someUser', '/some/other/dir')
+
+  # .dbrc file is encrypted, give it the password
+  dbrc = DBRC.new('mydb', 'someUser', Dir.home, :password => 'XXXXXX')
 
   puts dbrc.db
   puts dbrc.user
