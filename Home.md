@@ -33,7 +33,7 @@ MS Windows users have these additional requirements:
   # .dbrc file in some other directory
   dbrc = DBRC.new('mydb', 'someUser', '/some/other/dir')
 
-  # .dbrc file is encrypted, give it the password
+  # .dbrc file is GPG encrypted, give it the password
   dbrc = DBRC.new('mydb', 'someUser', Dir.home, :password => 'XXXXXX')
 
   puts dbrc.db
